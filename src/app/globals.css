@@ -1,33 +1,45 @@
+/* globals.css */
+
+/* Import Google Fonts for Roboto and Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700&display=swap');
+
+
+
+/* Tailwind layers */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+/* 🌐 Global styles */
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+/* Body */
+body {
+  @apply bg-neutral-50 text-neutral-900 font-inter;
+}
+
+/* Headings - bold and clean */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading font-bold text-neutral-900;
+}
+
+/* Paragraphs */
+p {
+  @apply font-body text-base leading-relaxed;
+}
+
+/* Custom Component: Button Gradient */
+@layer components {
+  .btn-gradient {
+    @apply bg-gradient-to-r from-blue-600 to-pink-500 text-white rounded-full hover:opacity-90 transition;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
-
+/* Custom Utility: Glow Gradient */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .custom-glow-gradient {
+    @apply absolute w-full h-[1300px] bg-gradient-to-br from-purple-300 via-pink-300 to-indigo-200  opacity-30 blur-[100px] top-[60%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 
   }
 }
